@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instinto Criativo - Agência de Social Media para Iniciantes</title>
+    <!-- Carregando o Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuração de fontes e cores personalizadas do Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // Tema Dark/Elegante:
+                        'sw-primary': '#0A0A0A', // Fundo Preto Profundo (Ainda mais escuro que o Slate-900)
+                        'sw-accent': '#F59E0B',  // Amber-500 (Ouro/Dourado)
+                        'sw-bg': '#1A1A1A',      // Fundo de Secções (Preto Suave)
+                        'sw-card': '#262626',    // Fundo de Cards (Cinza Escuro)
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos customizados para o gradiente do botão CTA */
+        .btn-cta {
+            background: linear-gradient(90deg, #F59E0B 0%, #D97706 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-cta:hover {
+            /* Efeito de brilho neon/tecnológico em torno do dourado */
+            box-shadow: 0 0 25px rgba(245, 158, 11, 0.8); 
+            transform: scale(1.03);
+        }
+        /* Efeito de brilho subtil para os cards */
+        .card-glow:hover {
+            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.2);
+        }
+        /* Estilo para o logo para garantir que tenha um tamanho adequado */
+        .header-logo {
+            height: 40px; 
+            width: auto;
+            /* Adiciona um filtro de brilho para ajudar o dourado a saltar no fundo escuro */
+            filter: drop-shadow(0 0 1px #F59E0B);
+        }
+        @media (min-width: 768px) { /* Para desktop */
+            .header-logo {
+                height: 50px; 
+            }
+        }
+        /* Ajuste: Remover o espaço se houver apenas o logo */
+        .header-logo-container {
+            margin-right: 0;
+        }
+    </style>
+</head>
+<body class="bg-sw-primary font-sans text-gray-200">
+
+    <!-- Cabeçalho (Header) - Fundo escuro -->
+    <header class="bg-sw-bg shadow-2xl sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Logo/Nome -->
+            <div class="flex items-center space-x-2 header-logo-container">
+                <!-- Logótipo OFICIAL (SEM texto duplicado) -->
+                <img src="https://i.postimg.cc/QtXRpDF7/Whats-App-Image-2025-10-23-at-16-16-05.jpg" alt="Instinto Criativo Logo" class="header-logo">
+            </div>
+
+            <!-- Navegação (Desktop) -->
+            <nav class="hidden md:flex space-x-8">
+                <a href="#servicos" class="text-gray-300 hover:text-sw-accent transition duration-300 font-medium">Serviços</a>
+                <a href="#ferramenta-ia" class="text-gray-300 hover:text-sw-accent transition duration-300 font-medium">IA Criativa</a>
+                <a href="#diferenciais" class="text-gray-300 hover:text-sw-accent transition duration-300 font-medium">Nosso Método</a>
+                <a href="#contato" class="text-gray-300 hover:text-sw-accent transition duration-300 font-medium">Contato</a>
+            </nav>
+
+            <!-- Botão de Agendamento -->
+            <a href="#contato" class="hidden md:block bg-sw-accent text-gray-900 py-2 px-5 rounded-full shadow-md hover:bg-amber-600 transition duration-300 font-semibold transform hover:scale-105">
+                Começar
+            </a>
+        </div>
+    </header>
+
+    <!-- Seção Principal (Hero) - Fundo Preto Profundo -->
+    <section class="pt-24 pb-32 bg-sw-primary text-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-sw-accent text-lg font-semibold mb-3 uppercase tracking-wider">
+                A Arte de Crescer na Mídia Social
+            </p>
+            <h2 class="text-5xl sm:text-7xl font-extrabold mb-6 leading-tight">
+                Instinto e Estratégia: Sua Marca em <span class="text-sw-accent">Destaque Digital.</span>
+            </h2>
+            <p class="text-xl sm:text-2xl font-light max-w-3xl mx-auto mb-10 opacity-90">
+                A Instinto Criativo transforma ideias em campanhas impactantes. Para iniciantes, oferecemos o caminho claro e artístico para o sucesso.
+            </p>
+            <a href="#contato" class="btn-cta text-gray-900 py-4 px-12 rounded-full text-xl font-bold shadow-xl transition duration-300 inline-block">
+                Quero Minha Análise de Perfil Gratuita
+            </a>
+            
+            <!-- Ilustração de Dispositivos - Limpo e Foco no Branding -->
+            <div class="mt-16 flex justify-center">
+                <!-- Removidas as transformações de rotação/skew para um visual mais elegante e limpo -->
+                <img src="https://placehold.co/600x300/1A1A1A/F59E0B?text=VISAO+ESTRATEGICA+DIGITAL" onerror="this.onerror=null;this.src='https://placehold.co/600x300/1A1A1A/F59E0B?text=INSTINTO+CRIATIVO';" class="rounded-xl shadow-2xl border-4 border-sw-accent transition duration-500 max-w-full h-auto" alt="Mockup de mídias sociais em diferentes dispositivos com a paleta da marca.">
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Serviços -->
+    <section id="servicos" class="py-16 md:py-24 bg-sw-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h3 class="text-4xl font-extrabold text-center text-white mb-4">Nossos Serviços: Ação e Arte</h3>
+            <p class="text-xl text-center text-gray-400 mb-16 max-w-3xl mx-auto">
+                Do instinto de quem sabe o que fazer, à criatividade para executar. Nossos pilares de serviço garantem sua base digital.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                
+                <!-- Cartão 1: Estratégia (Instinto) - Adicionado card-glow -->
+                <div class="bg-sw-card p-8 rounded-xl shadow-xl border-t-4 border-sw-accent transition duration-500 transform hover:-translate-y-1 card-glow">
+                    <div class="text-5xl text-sw-accent mb-4">🧠</div>
+                    <h4 class="text-2xl font-bold text-white mb-3">1. Despertar do Instinto</h4>
+                    <p class="text-gray-300">Analisamos seu nicho para descobrir o "instinto" do seu público. Definimos a melhor plataforma e o tom de voz que gera conexão imediata.</p>
+                </div>
+
+                <!-- Cartão 2: Conteúdo (Criativo) - Adicionado card-glow -->
+                <div class="bg-sw-card p-8 rounded-xl shadow-xl border-t-4 border-white transition duration-500 transform hover:-translate-y-1 card-glow">
+                    <div class="text-5xl text-white mb-4">🖼️</div>
+                    <h4 class="text-2xl font-bold text-white mb-3">2. Criação Artística de Conteúdo</h4>
+                    <p class="text-gray-300">Desenvolvimento visual e de texto (copywriting) que utiliza a criatividade para se destacar. Reels, posts e carrosséis com design profissional e diferenciado.</p>
+                </div>
+
+                <!-- Cartão 3: Gestão - Adicionado card-glow -->
+                <div class="bg-sw-card p-8 rounded-xl shadow-xl border-t-4 border-gray-500 transition duration-500 transform hover:-translate-y-1 card-glow">
+                    <div class="text-5xl text-gray-400 mb-4">📊</div>
+                    <h4 class="text-2xl font-bold text-white mb-3">3. Gestão e Análise de Performance</h4>
+                    <p class="text-gray-300">Cuidamos da publicação e do monitoramento das métricas. Apresentamos relatórios focados em ações práticas para otimizar seus resultados mês a mês.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    
+    <!-- Seção: Ferramenta Criativa IA (Gemini API Feature) -->
+    <section id="ferramenta-ia" class="py-16 md:py-24 bg-sw-primary">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h3 class="text-4xl font-extrabold text-center text-sw-accent mb-4">✨ Gerador de Ideias Criativas</h3>
+            <p class="text-xl text-center text-gray-400 mb-10 max-w-3xl mx-auto">
+                Use o poder da Inteligência Artificial da Instinto Criativo para gerar rascunhos de legendas e ideias de posts para sua marca.
+            </p>
+
+            <div class="max-w-3xl mx-auto bg-sw-card p-8 rounded-xl shadow-2xl space-y-6 card-glow">
+                
+                <!-- Input de Tópico -->
+                <div>
+                    <label for="inputTopic" class="block text-lg font-medium text-white mb-2">Tópico ou Palavra-Chave:</label>
+                    <input type="text" id="inputTopic" placeholder="Ex: Dicas de jardinagem para iniciantes" class="mt-1 block w-full rounded-lg border-gray-600 bg-gray-700 text-white shadow-sm p-3 focus:border-sw-accent focus:ring-sw-accent">
+                </div>
+
+                <!-- Seleção de Tipo de Conteúdo -->
+                <div>
+                    <label for="contentType" class="block text-lg font-medium text-white mb-2">Tipo de Conteúdo Desejado:</label>
+                    <select id="contentType" class="mt-1 block w-full rounded-lg border-gray-600 bg-gray-700 text-white shadow-sm p-3 focus:border-sw-accent focus:ring-sw-accent">
+                        <option value="ideia de post com gancho, corpo e chamada para ação">Ideia de Post Estratégico</option>
+                        <option value="rascunho de legenda curta e impactante para Instagram Reels">Rascunho de Legenda Curta</option>
+                        <option value="rascunho de legenda detalhada e informativa para carrossel no Instagram/LinkedIn">Rascunho de Legenda Detalhada</option>
+                    </select>
+                </div>
+
+                <!-- Botão de Geração -->
+                <div class="text-center pt-4">
+                    <button id="generateButton" onclick="generateContent()" class="btn-cta text-gray-900 py-3 px-10 rounded-full text-lg font-bold shadow-lg transition duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed">
+                        Gerar Ideia com IA ✨
+                    </button>
+                    <p id="loadingMessage" class="mt-4 text-sw-accent hidden">Gerando conteúdo... Aguarde o toque criativo.</p>
+                </div>
+
+                <!-- Área de Resultados -->
+                <div id="resultsArea" class="pt-8 border-t border-gray-600 hidden">
+                    <h4 class="text-xl font-bold text-sw-accent mb-3">Resultado Sugerido:</h4>
+                    <pre id="outputContent" class="whitespace-pre-wrap bg-gray-700 p-4 rounded-lg text-gray-200 text-sm overflow-x-auto"></pre>
+                    <div class="mt-4 text-center">
+                        <button onclick="copyToClipboard(document.getElementById('outputContent').textContent)" class="bg-gray-600 text-white py-2 px-6 rounded-full text-sm hover:bg-gray-500 transition duration-300">
+                            Copiar Texto
+                        </button>
+                        <p id="copyMessage" class="text-sm text-green-500 mt-2 hidden">Copiado!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Diferenciais (Por Que a Instinto Criativo?) -->
+    <section id="diferenciais" class="py-16 md:py-24 bg-sw-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="md:flex md:items-center md:space-x-12">
+                
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <img src="https://placehold.co/600x400/1A1A1A/F59E0B?text=VISAO+ESTRATEGICA+DIGITAL" onerror="this.onerror=null;this.src='https://placehold.co/600x400/1A1A1A/F59E0B?text=INSTINTO+CRIATIVO';" class="rounded-xl shadow-2xl" alt="Métricas e gráficos de resultados nas cores da marca.">
+                </div>
+
+                <div class="md:w-1/2">
+                    <span class="text-sw-accent font-semibold uppercase tracking-wider">Nosso Método</span>
+                    <h3 class="text-4xl font-extrabold text-white mt-2 mb-6">A Metodologia INSTINTO CRIATIVO</h3>
+                    <ul class="space-y-6">
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0">
+                                <span class="h-8 w-8 flex items-center justify-center bg-sw-accent rounded-full text-gray-900 text-xl font-bold mr-4">I</span>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-white">Imersão Total</h4>
+                                <p class="text-gray-300">Entendemos profundamente sua marca, seu produto e seu objetivo a curto, médio e longo prazo.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0">
+                                <span class="h-8 w-8 flex items-center justify-center bg-sw-accent rounded-full text-gray-900 text-xl font-bold mr-4">C</span>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-white">Criação Ousada</h4>
+                                <p class="text-gray-300">Desenvolvemos conteúdo que quebra padrões, garantindo que sua marca não seja apenas mais uma no feed.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0">
+                                <span class="h-8 w-8 flex items-center justify-center bg-sw-accent rounded-full text-gray-900 text-xl font-bold mr-4">P</span>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-white">Performance e Propósito</h4>
+                                <p class="text-gray-300">Cada ação é feita com um propósito claro: gerar resultados e construir uma comunidade fiel à sua marca.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Contato/CTA -->
+    <section id="contato" class="py-16 md:py-24 bg-sw-primary">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-white text-center">
+            <h3 class="text-3xl sm:text-4xl font-extrabold mb-6">Desperte o Instinto Criativo da Sua Marca</h3>
+            <p class="text-lg font-light mb-10 opacity-90">
+                Não perca tempo tentando sozinho. Agende sua consultoria gratuita e veja como podemos começar a criar seu legado digital hoje.
+            </p>
+
+            <!-- Formulário de Contato -->
+            <div class="mt-12 bg-sw-card p-6 md:p-10 rounded-xl shadow-2xl text-left card-glow">
+                <h4 class="text-2xl font-bold text-white mb-6 text-center">Solicitar Análise Gratuita</h4>
+                <form onsubmit="event.preventDefault(); showMessage('Sua solicitação foi enviada! A Instinto Criativo entrará em contato em breve para agendar sua análise.');" class="space-y-4">
+                    <div>
+                        <label for="nome_sm" class="block text-sm font-medium text-gray-300">Seu Nome</label>
+                        <input type="text" id="nome_sm" required class="mt-1 block w-full rounded-lg border-gray-600 bg-gray-700 text-white shadow-sm p-3 focus:border-sw-accent focus:ring-sw-accent">
+                    </div>
+                    <div>
+                        <label for="email_sm" class="block text-sm font-medium text-gray-300">E-mail</label>
+                        <input type="email" id="email_sm" required class="mt-1 block w-full rounded-lg border-gray-600 bg-gray-700 text-white shadow-sm p-3 focus:border-sw-accent focus:ring-sw-accent">
+                    </div>
+                    <div>
+                        <label for="tipo_negocio" class="block text-sm font-medium text-gray-300">Tipo de Negócio</label>
+                        <input type="text" id="tipo_negocio" required class="mt-1 block w-full rounded-lg border-gray-600 bg-gray-700 text-white shadow-sm p-3 focus:border-sw-accent focus:ring-sw-accent">
+                    </div>
+                    <div>
+                        <label for="orcamento" class="block text-sm font-medium text-gray-300">Orçamento Estimado</label>
+                        <select id="orcamento" required class="mt-1 block w-full rounded-lg border-gray-600 bg-gray-700 text-white shadow-sm p-3 focus:border-sw-accent focus:ring-sw-accent">
+                            <option value="" class="bg-gray-700">Selecione uma faixa</option>
+                            <option value="pacote_basico" class="bg-gray-700">Pacote Micro (R$ 150 - R$ 300/mês)</option>
+                            <option value="pacote_crescimento" class="bg-gray-700">Pacote Pequena (R$ 300 - R$ 500/mês)</option>
+                            <option value="pacote_premium" class="bg-gray-700">Pacote Crescimento (Acima de R$ 500/mês)</option>
+                        </select>
+                    </div>
+                    <div class="text-center pt-4">
+                        <button type="submit" class="btn-cta text-gray-900 py-3 px-10 rounded-full text-lg font-bold shadow-lg transition duration-300 transform hover:scale-105">
+                            Enviar Solicitação de Análise
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Mensagem de Confirmação (Modal Customizado) -->
+            <div id="message-modal-sm" class="hidden fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center z-50 transition-opacity duration-300">
+                <div class="bg-gray-800 p-8 rounded-xl shadow-2xl max-w-sm mx-4 transform transition-transform duration-300 scale-95" role="alert">
+                    <h5 class="text-xl font-bold text-sw-accent mb-4">Sucesso! 🎉</h5>
+                    <p id="modal-text-sm" class="text-gray-200 mb-6"></p>
+                    <button onclick="hideMessageSM()" class="w-full bg-sw-accent text-gray-900 py-2 rounded-full hover:bg-amber-600 transition duration-300">
+                        Fechar
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Rodapé (Footer) -->
+    <footer class="bg-sw-primary text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-500">
+            <p>&copy; 2025 Instinto Criativo Mídia Digital. Todos os direitos reservados.</p>
+            <p class="mt-2 text-sm">Elegância e Estratégia para Sua Presença Online.</p>
+        </div>
+    </footer>
+
+    <!-- Script JavaScript para o Modal de Mensagem e Gemini API -->
+    <script>
+        const API_KEY = ""; // Chave API será injetada em tempo de execução
+        const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${API_KEY}`;
+        const MAX_RETRIES = 5;
+
+        /**
+         * Simula a função de copiar para a área de transferência, compatível com iFrame.
+         * @param {string} text - O texto a ser copiado.
+         */
+        function copyToClipboard(text) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            
+            const copyMessage = document.getElementById('copyMessage');
+            copyMessage.classList.remove('hidden');
+            setTimeout(() => {
+                copyMessage.classList.add('hidden');
+            }, 2000);
+        }
+
+        /**
+         * Função principal para chamar a API Gemini com backoff exponencial.
+         * @param {string} prompt - O prompt do usuário.
+         * @param {number} retryCount - Contador de tentativas.
+         */
+        async function callGeminiAPI(prompt, retryCount = 0) {
+            const systemInstruction = "Você é um especialista em marketing de mídia social e copywriting da agência Instinto Criativo. Sua função é gerar ideias de conteúdo impactantes e estratégicas para marcas iniciantes. Seja criativo, profissional e use um tom que combine arte e performance. Formate a resposta de forma clara e legível.";
+
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: {
+                    parts: [{ text: systemInstruction }]
+                },
+            };
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (response.status === 429 && retryCount < MAX_RETRIES) {
+                    // Backoff exponencial para erro 429 (Too Many Requests)
+                    const delay = Math.pow(2, retryCount) * 1000 + Math.random() * 1000;
+                    console.warn(`Taxa limitada. Tentando novamente em ${delay / 1000}s...`);
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    return callGeminiAPI(prompt, retryCount + 1);
+                }
+
+                if (!response.ok) {
+                    throw new Error(`Erro de API: ${response.statusText}`);
+                }
+
+                const result = await response.json();
+                const text = result.candidates?.[0]?.content?.parts?.[0]?.text || "Não foi possível gerar a sugestão. Tente reformular o tópico.";
+                return text;
+
+            } catch (error) {
+                console.error("Erro ao chamar a API Gemini:", error);
+                return `Erro na conexão ou na API: ${error.message}`;
+            }
+        }
+
+        /**
+         * Função que orquestra a geração de conteúdo ao clicar no botão.
+         */
+        async function generateContent() {
+            const inputTopic = document.getElementById('inputTopic').value.trim();
+            const contentType = document.getElementById('contentType').value;
+            const generateButton = document.getElementById('generateButton');
+            const loadingMessage = document.getElementById('loadingMessage');
+            const outputContent = document.getElementById('outputContent');
+            const resultsArea = document.getElementById('resultsArea');
+            
+            if (!inputTopic) {
+                outputContent.textContent = "Por favor, insira um tópico ou palavra-chave antes de gerar.";
+                resultsArea.classList.remove('hidden');
+                return;
+            }
+
+            // Ativar estado de carregamento e desativar botão
+            generateButton.disabled = true;
+            loadingMessage.classList.remove('hidden');
+            resultsArea.classList.add('hidden');
+            outputContent.textContent = ''; // Limpar output anterior
+
+            const userPrompt = `Gere um(a) ${contentType} sobre o tema: ${inputTopic}.`;
+
+            const generatedText = await callGeminiAPI(userPrompt);
+
+            // Desativar estado de carregamento e reativar botão
+            loadingMessage.classList.add('hidden');
+            generateButton.disabled = false;
+            
+            // Exibir resultados
+            outputContent.textContent = generatedText;
+            resultsArea.classList.remove('hidden');
+        }
+
+        /**
+         * Exibe a mensagem de confirmação em um modal customizado.
+         * @param {string} message - A mensagem a ser exibida.
+         */
+        function showMessage(message) {
+            const modal = document.getElementById('message-modal-sm');
+            const modalText = document.getElementById('modal-text-sm');
+            modalText.textContent = message;
+            modal.classList.remove('hidden');
+            // Animação de entrada
+            modal.querySelector('.scale-95').classList.add('scale-100');
+        }
+
+        /**
+         * Oculta o modal de mensagem.
+         */
+        function hideMessageSM() {
+            const modal = document.getElementById('message-modal-sm');
+            // Animação de saída
+            modal.querySelector('.scale-95').classList.remove('scale-100');
+            // Oculta após a transição
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300); 
+        }
+
+        // Simula a rolagem suave ao clicar nos links de navegação
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId && targetId !== '#') {
+                    document.querySelector(targetId).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
